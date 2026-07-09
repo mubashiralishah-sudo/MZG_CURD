@@ -1,0 +1,154 @@
+{% comment %} {% load static %}
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Assignment 01</title>
+    <style>
+        .top-bar {
+            background-color:#6366f1;
+            height: 60px;
+            width: 1350px;  
+        }
+        .container{
+            display:flex;
+            justify-content: flex-end;
+            align-items:center;
+
+        }
+    </style>
+</head>
+
+<body bgcolor="#f0f2f5">
+<div class ="top-bar"> </style><h1>Personal Profile</h1></div></body></html></div>
+<img src="{% static 'images/picture.jpg' %}" alt="Mubashir Ali Shah" align="left" width="200" height="200" style="display:block; margin:auto;"><br>
+    <center><h1>Mubashir Ali Shah</h1>
+    <p>Government College of Technology (GCT) Muzaffargarh</p><br>
+    Lecturer in Computer Science Department<br>
+    mubashirali_pk@yahoo.com<br>
+    Contact # +92 300 5042322<br></center>
+   <center> Email:<a href="mailto:mubashirali_pk@yahoo.com">mubashirali_pk@yahoo.com</a></center><br>
+
+    <hr style="height:2px; background-color:blue; border:none;">
+   <h3> Skills and Interests</h3>
+   <list>
+    <ul>
+        <li>Programming</li>
+        <li>Teaching</li>
+        <li>Research</li>
+        <li>Web Development</li>
+    </ul>
+    <h3> Education and Experience</h3>
+   <list>
+    <ol>
+        <li>M.Phil, (Computer Science) NCBA&E Lahore 2025 (3.91 CGPA)</li>
+        <li>BS (Computer Science) AIOU Islamabad 2005 (72 %)</li>
+        <li>F.Sc (Pre-Engineering) Govt. FC College Lahore 1998 (60 %)</li>
+        <li>Matric (Science)BISE Lahore 1996 (82 %)</li>
+    </ol>
+   </list>
+
+    <h3>Subjects Taught</h3>
+<center>
+    <table border="1">
+        <tr>
+            <th>Program Names</th>
+            <th>Department</th>
+            <th>Experience</th>
+            <th>Class Level</th>
+        </tr>
+        <tr>
+            <td>B.S Computer Science</td>
+            <td>Computer Science</td>
+            <td>04 Years</td>
+            <td>MCS Level</td>
+        </tr>
+        <tr>
+            <td> B.S Mathematice</td>
+            <td>Natural Sciences</td>
+            <td> 04 Years</td>
+            <td> BS Level</td>
+        </tr>
+        <tr>
+            <td>MS Computer Science</td>
+            <td> Computer Science</td>
+            <td> 02 years</td>
+            <td>MS Level</td>
+        </tr>
+    </table>
+</center>
+<h3>Contact Form</h3>
+<a href="form.html">Click Here to Contact</a>
+</body>
+</html> {% endcomment %}
+
+<!DOCTYPE html>
+<html>
+
+<head>
+
+<title>Student CRUD</title>
+
+<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+
+</head>
+
+<body>
+
+<div class="container mt-5">
+
+<h2>Student Records</h2>
+
+<a href="/add/" class="btn btn-success mb-3">
+Add Student
+</a>
+
+<table class="table table-bordered">
+
+<tr>
+
+<th>Name</th>
+
+<th>Qualification</th>
+
+<th>Passing Year</th>
+
+<th>Action</th>
+
+</tr>
+
+{% for student in students %}
+
+<tr>
+
+<td>{{ student.name }}</td>
+
+<td>{{ student.qualification }}</td>
+
+<td>{{ student.passing_year }}</td>
+
+<td>
+
+<a href="/update/{{ student.id }}/" class="btn btn-primary">
+Edit
+</a>
+
+<a href="/delete/{{ student.id }}/" class="btn btn-danger">
+Delete
+</a>
+
+</td>
+
+</tr>
+
+{% endfor %}
+
+</table>
+
+</div>
+
+</body>
+
+</html>
